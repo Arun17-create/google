@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Google Clone</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-image: url("https://www.hdcarwallpapers.com/walls/lamborghini_temerario_2024_5k-HD.jpg");
+      background-size: cover;
+      background-position: center;
+      transition: background-image 0.5s ease-in-out;
+      font-family: Arial, sans-serif;
+      position: relative;
+    }
+
+    .logo {
+      margin-bottom: 40px;
+    }
+
+    form {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .search-box {
+      position: relative;
+      width: 400px;
+    }
+
+    input {
+      width: 100%;
+      height: 45px;
+      padding: 0 60px 0 15px;
+      border-radius: 25px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    .icons {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      gap: 8px;
+    }
+
+    .icons img {
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+    }
+
+    button[type="submit"] {
+      height: 45px;
+      padding: 0 20px;
+      border: none;
+      border-radius: 25px;
+      background: #4285f4;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button[type="submit"]:hover {
+      background: #357ae8;
+    }
+
+    .change-bg-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 8px;
+      background-color: #333;
+      color: white;
+      border: none;
+      transition: background-color 0.3s;
+      z-index: 1000;
+    }
+
+    .change-bg-btn:hover {
+      background-color: #555;
+    }
+
+    .top-right-links {
+      position: fixed;
+      top: 20px;
+      right: 10px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 16px;
+      z-index: 1000;
+    }
+
+    .top-right-links a {
+      text-decoration: none;
+      color:white;
+      font-weight: 500;
+      padding: 8px 10px;
+      border-radius: 20px;
+      transition: background-color 0.3s, color 0.3s;
+      cursor: pointer;
+    }
+
+    .top-right-links a:hover {
+      background-color: rgba(66, 133, 244, 0.1);
+      color: #49dee9;
+    }
+
+    .menu-icon {
+      width: 28px;
+      height: 28px;
+      cursor: pointer;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Change Background Button -->
+  <button class="change-bg-btn" onclick="changeBackground()">Change Background</button>
+
+  <!-- Top Right Links -->
+  <div class="top-right-links">
+    <a href="https://mail.google.com" target="_blank">Gmail</a>
+    <a href="https://images.google.com" target="_blank">Images</a>
+    <a href="https://www.google.com" target="_blank" title="Menu">
+      <img
+        src="https://cdn-icons-png.flaticon.com/512/1237/1237932.png"
+        alt="Menu"
+        class="menu-icon"
+      />
+    </a>
+  </div>
+
+  <!-- Google Logo -->
+  <div class="logo">
+    <img src="https://cdn.freebiesupply.com/images/large/2x/google-logo-transparent.png" width="300" alt="Google Logo" />
+  </div>
+
+  <!-- Search Form -->
+  <form action="https://www.google.com/search" method="GET" target="_blank">
+    <div class="search-box">
+      <input type="text" name="q" placeholder="Search Google or type a URL" />
+      <div class="icons">
+        <a href="https://www.google.com" target="_blank" title="Mic">
+          <img src="https://cdn1.iconfinder.com/data/icons/google-s-logo/150/Google_Icons-25-512.png" alt="Mic" />
+        </a>
+        <a href="https://lens.google/" target="_blank" title="Lens">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/d/d6/Google_Lens_Icon.svg" alt="Lens" />
+        </a>
+      </div>
+    </div>
+    <button type="submit">Search</button>
+  </form>
+
+  <!-- Background Change Script -->
+  <script>
+    const images = [
+      'url("https://www.hdcarwallpapers.com/walls/lamborghini_temerario_2024_5k-HD.jpg")', // default
+      'url("https://wallpapers.com/images/hd/handsome-anime-boy-yakumo-saito-inrjtn3p0yehtwip.jpg")',
+      'url("https://wallpapers.com/images/hd/cute-anime-boys-1920-x-1080-n7hgbqizzezb8kdo.jpg")',
+      'url("https://c4.wallpaperflare.com/wallpaper/370/127/644/uchiha-sasuke-rinnegan-eternal-mangekyou-sharingan-naruto-shippuuden-wallpaper-preview.jpg")',
+      'url("https://4kwallpapers.com/images/wallpapers/sung-jinwoo-dragon-3840x2160-15351.jpg")'
+    ];
+
+    let index = 1; // start after default
+
+    function changeBackground() {
+      document.body.style.backgroundImage = images[index];
+      index = (index + 1) % images.length;
+    }
+  </script>
+
+</body>
+</html>
